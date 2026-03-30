@@ -1,29 +1,30 @@
 ﻿# Zero Trust Edge Mesh
 
-Zero Trust Edge Mesh is a DevOps and security project that explores identity-aware service networking. The system enforces policy at the edge and provides visibility into service-to-service traffic.
+Zero Trust Edge Mesh is a security-first service networking project. It includes a lightweight Go control service, OPA policy rules, and Envoy edge configuration to model identity-aware traffic enforcement.
 
-I built this concept to show practical infrastructure and security engineering, not only application code.
+## Current scope
+- Policy evaluation for service-to-service calls
+- Envoy edge routing with external authorization hooks
+- Base observability endpoints for traffic and policy checks
 
-## Focus
-- DevOps, network architecture, and security controls
+## Tech stack
+- Go, Envoy, OPA/Rego, mTLS patterns, Prometheus-compatible metrics
 
-## Stack
-- Go, Envoy, OPA, mTLS, Prometheus, Grafana
+## Repository layout
+- docs/: threat model and architecture notes
+- src/controlplane/: Go API for policy checks
+- infra/envoy/: proxy configuration
+- infra/opa/: authorization policies
+- tests/: policy and integration tests
+- scripts/: local smoke tests
 
-## What I want this repo to demonstrate
-- Policy-driven access control in distributed systems
-- Secure defaults with measurable operational behavior
-- Infrastructure patterns that can scale across services
+## Quick start
+1. Start control plane service from src/controlplane.
+2. Load policy files from infra/opa.
+3. Run smoke script to validate allow/deny behavior.
 
-## Starter structure
-- docs/: Threat model, architecture, and rollout strategy
-- src/: Control plane and supporting services
-- tests/: Policy, integration, and resilience tests
-- infra/: Proxy config, certificates, and deployment manifests
-- scripts/: Environment bootstrapping and validation scripts
-
-## First build plan
-1. Set up identity and certificate workflow.
-2. Implement OPA-based authorization rules.
-3. Wire telemetry for traffic and policy decisions.
-4. Add failure testing and recovery playbooks.
+## Roadmap
+1. Add signed identity assertions between services.
+2. Add policy bundles and versioned rollout.
+3. Add request tracing across proxy and policy engine.
+4. Add chaos scenarios for partial network failures.
