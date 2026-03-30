@@ -1,43 +1,29 @@
 ﻿# Zero Trust Edge Mesh
 
-A secure edge architecture with identity-aware routing, policy enforcement, and distributed observability.
+Zero Trust Edge Mesh is a DevOps and security project that explores identity-aware service networking. The system enforces policy at the edge and provides visibility into service-to-service traffic.
 
-## Why this project stands out
-- Demonstrates depth in Network + Security.
-- Designed as a production-style portfolio case with measurable outcomes.
-- Includes architecture, roadmap, and implementation scaffolding that can be expanded quickly.
+I built this concept to show practical infrastructure and security engineering, not only application code.
 
-## Primary focus
-- Network + Security
+## Focus
+- DevOps, network architecture, and security controls
 
-## Tech stack
+## Stack
 - Go, Envoy, OPA, mTLS, Prometheus, Grafana
 
-## Portfolio goals
-- Build a realistic end-to-end system, not just a demo.
-- Show technical decision-making and tradeoff thinking.
-- Showcase clean architecture, testing strategy, and delivery readiness.
+## What I want this repo to demonstrate
+- Policy-driven access control in distributed systems
+- Secure defaults with measurable operational behavior
+- Infrastructure patterns that can scale across services
 
-## Starter project structure
-- docs/: Product spec, architecture, ADRs
-- src/: Core implementation
-- tests/: Unit, integration, and e2e test suites
-- infra/: Deployment and infrastructure manifests
-- scripts/: Developer automation scripts
+## Starter structure
+- docs/: Threat model, architecture, and rollout strategy
+- src/: Control plane and supporting services
+- tests/: Policy, integration, and resilience tests
+- infra/: Proxy config, certificates, and deployment manifests
+- scripts/: Environment bootstrapping and validation scripts
 
-## Initial milestones
-1. Define product and technical scope in docs.
-2. Implement a thin vertical slice from user interaction to data persistence.
-3. Add CI checks and observability baseline.
-4. Publish demo assets and architecture diagrams.
-
-## Suggested demo narrative for recruiters
-- Problem: A realistic operational challenge with business impact.
-- Approach: Modern architecture with pragmatic tradeoffs.
-- Result: A maintainable, extensible system with clear product value.
-
-## Next implementation tasks
-- [ ] Write docs/architecture.md and docs/roadmap.md.
-- [ ] Implement core domain models and APIs.
-- [ ] Add seed data and test fixtures.
-- [ ] Add CI workflow and release checklist.
+## First build plan
+1. Set up identity and certificate workflow.
+2. Implement OPA-based authorization rules.
+3. Wire telemetry for traffic and policy decisions.
+4. Add failure testing and recovery playbooks.
